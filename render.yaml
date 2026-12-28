@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: clipmaster-ai
+    runtime: docker
+    plan: starter
+    healthCheckPath: /
