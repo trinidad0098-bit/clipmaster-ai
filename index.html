@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CLIPMASTER AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10101a;color:#fff;font-family:Arial,sans-serif;padding:22px}
+main{max-width:560px;margin:auto}.logo{font-size:27px;font-weight:800;color:#b99cff}p{color:#c9c6d6;line-height:1.5}
+.card{background:#1c1b2b;border:1px solid #39354f;border-radius:18px;padding:20px;margin-top:18px}
+label{display:block;margin:14px 0 7px;color:#ddd}input,select,button{width:100%;padding:13px;border-radius:10px;border:1px solid #504a68;background:#29273b;color:white}
+button{margin-top:20px;background:#8155e8;border:0;font-weight:bold;font-size:16px}
+small{color:#aaa}a{color:#c7aaff;display:block;margin:12px 0;overflow-wrap:anywhere}
+</style></head><body><main><div class="logo">✂ CLIPMASTER AI</div>
+<p>Convierte videos largos en clips verticales desde tu teléfono.</p>
+<div class="card"><form id="f"><label>Selecciona un video de tu teléfono</label><input type="file" name="video" accept="video/*" required>
+<label>Cantidad de clips</label><select name="count"><option>5</option><option>10</option><option>15</option><option>20</option><option>30</option></select>
+<label>Duración aproximada de cada clip</label><select name="duration"><option>30</option><option>45</option><option>60</option><option>90</option></select>
+<button id="b">GENERAR MIS CLIPS</button></form><p id="status"></p><div id="results"></div></div>
+<p><small>Prototipo inicial: genera segmentos de prueba distribuidos en el video. Todavía no detecta momentos virales ni procesa enlaces de YouTube, Instagram, TikTok o directos.</small></p>
+<script>
+document.getElementById('f').onsubmit=async e=>{e.preventDefault();let b=document.getElementById('b'),s=document.getElementById('status'),r=document.getElementById('results');b.disabled=true;s.textContent='Procesando…';r.innerHTML='';
+try{let d=new FormData(e.target),x=await fetch('/process',{method:'POST',body:d}),j=await x.json();s.textContent=j.message||j.error||'Proceso terminado';(j.clips||[]).forEach(c=>{let a=document.createElement('a');a.href=c.url;a.textContent='Descargar '+c.name;r.appendChild(a)})}catch(err){s.textContent='No se pudo procesar. Revisa la conexión o el servidor.'}finally{b.disabled=false}};
+</script></main></body></html>
